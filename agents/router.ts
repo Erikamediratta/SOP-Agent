@@ -8,6 +8,10 @@ export async function routerNode(state:typeof stateAnnotation.State){
 
     const {data:sops,error}=await supabase.from("sops").select("*");
 
+    
+
+
+
     if(error||!sops)
     {
         throw new Error("Failed to fetch SOPS")
@@ -17,7 +21,10 @@ export async function routerNode(state:typeof stateAnnotation.State){
 
     for(const sop of sops)
     {
-        const score=cosineSimilarity(userEmbedding,sop.embedding);
+         const sopEmbedding = typeof sop.embedding === "string" 
+        ? JSON.parse(sop.embedding) 
+        : sop.embedding;
+        const score=cosineSimilarity(userEmbedding,sopEmbedding);
         if (score>bestScore)
         {
             bestScore=score;

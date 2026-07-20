@@ -3,7 +3,7 @@ import { compiledGraph } from "@/agents/graph";
 
 async function main(){
     const result=await compiledGraph.invoke({
-        userMessage:"How do I start up my machine at the beginning of my shift?",
+        userMessage:"Procedure for checking product quality at defined checkpoints during the production run.",
 
     });
 
